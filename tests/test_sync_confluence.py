@@ -2,6 +2,7 @@ import importlib.util
 import hashlib
 from pathlib import Path
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 module_path = Path(__file__).resolve().parents[1] / "scripts" / "sync_confluence.py"
 spec = importlib.util.spec_from_file_location("sync_confluence", module_path)
@@ -81,6 +82,38 @@ class ConverterTests(unittest.TestCase):
         self.assertIn(name, recovered)
         self.assertNotIn(bad_name, recovered)
         self.assertEqual(cache[recovered[name]], good)
+
+    def test_navigation_expands_current_ancestors_and_preserves_links(self):
+        pages = [
+            {"id": sync.ROOT, "parent": None, "title": "Manual"},
+            {"id": "123", "parent": sync.ROOT, "title": "Capabilities"},
+            {"id": "456", "parent": "123", "title": "Acoustic"},
+        ]
+        root_nav = sync.navigation(pages, sync.ROOT)
+        child_nav = sync.navigation(pages, "456")
+        self.assertIn('href="pages/123.html">Capabilities</a><details>', root_nav)
+        self.assertIn('href="../pages/123.html">Capabilities</a><details open>', child_nav)
+        self.assertIn('href="../pages/456.html" aria-current="page">Acoustic</a>', child_nav)
+
+    def test_import_reads_all_pages_across_child_pagination(self):
+        class FakeConfluence(sync.Confluence):
+            def __init__(self):
+                pass
+
+            def json(self, url):
+                parsed = urlsplit(url)
+                parts = parsed.path.split("/")
+                page_id = parts[4]
+                if parsed.path.endswith("/child/page"):
+                    start = int(parse_qs(parsed.query)["start"][0])
+                    ids = range(start, min(start + 100, 101)) if page_id == sync.ROOT else []
+                    return {"results": [{"id": str(i)} for i in ids]}
+                return {"title": page_id, "body": {"view": {"value": ""}},
+                        "version": {"number": 1}, "_links": {"webui": "/page/" + page_id}}
+
+        pages = FakeConfluence().pages()
+        self.assertEqual(len(pages), 102)
+        self.assertEqual({page["id"] for page in pages[1:]}, {str(i) for i in range(101)})
 
 
 if __name__ == "__main__":

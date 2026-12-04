@@ -236,8 +236,16 @@ class Converter(HTMLParser):
 
 def navigation(pages, current):
     children = {}
+    parents = {}
     for page in pages:
         children.setdefault(page["parent"], []).append(page)
+        parents[page["id"]] = page["parent"]
+
+    ancestors = set()
+    parent = parents.get(current)
+    while parent is not None:
+        ancestors.add(parent)
+        parent = parents.get(parent)
 
     def tree(parent):
         if parent not in children:
@@ -245,8 +253,14 @@ def navigation(pages, current):
         result = ['<ul>']
         for page in children[parent]:
             active = ' aria-current="page"' if page["id"] == current else ""
-            result.append('<li><a href="' + output_page(page["id"], current) + '"' + active + '>' +
-                          html.escape(page["title"]) + '</a>' + tree(page["id"]) + '</li>')
+            title = html.escape(page["title"])
+            result.append('<li><a href="' + output_page(page["id"], current) + '"' + active + '>' + title + '</a>')
+            if page["id"] in children:
+                opened = " open" if page["id"] == ROOT or page["id"] in ancestors else ""
+                result.append('<details' + opened + '><summary aria-label="Subpages of ' +
+                              html.escape(page["title"], quote=True) + '">Subpages (' +
+                              str(len(children[page["id"]])) + ')</summary>' + tree(page["id"]) + '</details>')
+            result.append('</li>')
         return "".join(result) + "</ul>"
 
     return tree(None)

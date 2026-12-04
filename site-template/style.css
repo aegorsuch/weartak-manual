@@ -28,6 +28,8 @@ nav ul { list-style: none; padding: 0; margin: 0; }
 nav ul ul { padding-left: .85rem; border-left: 1px solid #b6cbd0; margin-left: .45rem; }
 nav a { display: block; text-decoration: none; padding: .35rem .5rem; line-height: 1.4; }
 nav a[aria-current="page"] { color: #003c51; background: #d3e4e7; font-weight: 700; }
+nav summary { cursor: pointer; color: #34545e; padding: .2rem .5rem; font-size: .8rem; }
+nav summary:focus-visible { outline: 3px solid #d88a08; outline-offset: 3px; }
 .search-results { font-size: .875rem; }
 .search-results:not(:empty) { margin-top: .75rem; background: #fff; padding: .75rem; }
 .search-results ul { list-style: none; padding: 0; margin: .4rem 0 0; }
