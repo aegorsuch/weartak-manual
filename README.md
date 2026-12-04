@@ -4,7 +4,7 @@
 
 Public, searchable mirror of the [canonical Confluence manual](https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454033873/WearTAK+Manual), preserving its page hierarchy and available screenshots. WearTAK works standalone; the ATAK companion plugin is optional.
 
-Capabilities and Walkthroughs links to individual capability pages. The original walkthrough table and imported contents remain available for reference.
+Capabilities and Walkthroughs links to individual capability pages. The original walkthrough table remains available for reference.
 
 ## Status
 
