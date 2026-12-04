@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideloading WearTAK on your existing Galaxy Watch Ultra on Android | WearTAK Manual</title><link rel="stylesheet" href="../style.css"></head>
+<body data-base="../"><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><a class="brand" href="../index.html">WearTAK <span>Manual</span></a><span class="topbar-note">Public documentation</span></header>
+<div class="notice"><strong>Review in progress.</strong> Imported workflows and screenshots may be outdated or describe features moved to plugins. DESIGNING and TEAMING are historical labels and need verification.</div>
+<div class="layout"><aside class="sidebar"><div class="sidebar-inner"><label for="search">Search the manual</label>
+<input id="search" type="search" placeholder="Search pages and content" autocomplete="off">
+<div id="search-results" class="search-results" aria-live="polite"></div><nav aria-label="Manual pages"><ul><li><a href="../index.html">WearTAK Manual</a><ul><li><a href="../pages/454033882.html">Capabilities and Walkthroughs (100+ Warfighter-Driven Workflows)</a><ul><li><a href="../pages/454034187.html">Acoustic Sensing Workflows</a></li><li><a href="../pages/454034184.html">Bloodhound Workflows</a></li><li><a href="../pages/454034192.html">Reporting and Battery Settings</a></li></ul></li><li><a href="../pages/454034063.html">Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</a></li><li><a href="../pages/454034110.html">Physiology Alerts, Data, and Warnings</a></li><li><a href="../pages/454034133.html">Recommended Complementary Tools (Physiological Dashboards, Long-Term TAK Trackers, Other)</a></li><li><a href="../pages/454034154.html">Troubleshooting</a><ul><li><a href="../pages/454034112.html">Reading Logs from WearTAK</a></li></ul></li><li><a href="../pages/454034157.html">Getting Started</a><ul><li><a href="../pages/454034074.html">Hardware (Samsung Galaxy Watch Ultra)</a></li><li><a href="../pages/453968853.html">Installing and Updating Plugins</a></li><li><a href="../pages/454034106.html">Manually Uninstalling and Reinstalling WearTAK</a></li><li><a href="../pages/454034134.html" aria-current="page">Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</a></li><li><a href="../pages/454034152.html">Sideloading WearTAK on your Existing Galaxy Watch Ultra on Windows</a></li><li><a href="../pages/454034107.html">Verifying Server Connection</a></li></ul></li><li><a href="../pages/454034170.html">Administration and Deployment</a><ul><li><a href="../pages/454034075.html">Knox MDM Setup for Wear OS Devices</a></li><li><a href="../pages/454034109.html">Over-the-Air Updates (Last Tuesday of Every Month at 1700Z)</a></li><li><a href="../pages/454034105.html">Uninstalling and Reinstalling WearTAK Through Knox Manage</a></li></ul></li><li><a href="../pages/454034175.html">About WearTAK</a><ul><li><a href="../pages/454033880.html">Background of Tactical Assault Kit (TAK)</a></li><li><a href="../pages/454033881.html">Background of WearTAK</a></li><li><a href="../pages/454034065.html">Fieldings (700+ Across Department of War, Fed, Partners, Public Safety)</a></li><li><a href="../pages/454034111.html">Prior Contracts ($9M+ in Funding)*</a></li></ul></li><li><a href="../pages/454034177.html">Technical Reference</a><ul><li><a href="../pages/453968856.html">Building a WearTAK Plugin</a></li><li><a href="../pages/454034064.html">Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</a></li><li><a href="../pages/454034153.html">TAK Ecosystem Capabilities</a></li></ul></li></ul></li></ul></nav></div></aside>
+<main id="content"><div class="page-meta"><a href="https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454034134/Sideloading+WearTAK+on+your+existing+Galaxy+Watch+Ultra+on+Android">Confluence source</a><span>Version 1</span></div>
+<h1>Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</h1><article class="manual-content"><p>This is the easiest method to sideload apps on a Wear OS smartwatch via Android. We&#x27;re going to use a third-party app called Bugjaeger to pair and connect the watch and then install an APK. First, ensure the watch and smartphone are connected to the same Wi-Fi network.
+<br class="atl-forced-newline">
+<strong>Enable Developer Options</strong></p>
+<ul>
+	<li>On your Galaxy Watch Ultra smartwatch, swipe down from the top to show your quick panel</li>
+	<li>Select the Settings gear icon</li>
+	<li>Select About Watch</li>
+	<li>Select Software</li>
+	<li>Tap &quot;Software Version&quot; until you see the &quot;Developer mode turned on&quot; popup on the screen\</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/8ccd9b712ed2a6044ccfb166.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/db6a3efc655afcb9446d09ee.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/fa1fb880469cf3f5cf0a79b6.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/f3d336cd5f1052b238edee7d.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>Enable Wireless Debugging</strong></p>
+<ul>
+	<li>Now, swipe back to return to the main settings page, and go to &quot;Developer Options&quot;—it should be located at the bottom of the list or just below &quot;About Watch.&quot; From there, turn on &quot;ADB Debugging.&quot;</li>
+	<li>Scroll down, tap the Wireless Debugging menu, and turn the &quot;Wireless Debugging&quot; toggle on. Make sure the watch is connected to a Wi-Fi network</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/e692054625180cd4c9ae7ada.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/48267acb5ce53de5b8ad0ae4.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/c948fb62e6ab978d754c13de.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/d36ca1670906a83616da4e9d.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><br>
+<strong>Install Bugjaeger Mobile ADB app from Google Play Store, pair to your watch</strong></p>
+<ul>
+	<li>Open your Android phone&#x27;s Google Play Store and download the Bugjaeger Mobile ADB app</li>
+	<li>Open the app and select the new connection icon, which is a plug with a plus next to it in the top-right</li>
+	<li>In the pop-up menu, tap the &quot;Pair&quot; button</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/5dd756dd25d44d9523742a03.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span>
+<br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/3c82bbe1e73338cb5ee8faf8.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/2fece64deb73bbb0d065fed0.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/39e1a73fc737b8b21309282b.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>Pair your Samsung Galaxy Watch Ultra with your Android phone using Bugjaeger Mobile ADB app</strong></p>
+<ul>
+	<li>On your watch, navigate to Settings &gt; Developer Options &gt; Wireless Debugging. Scroll to the bottom and tap the &quot;Pair New Device&quot; submenu.</li>
+	<li>Wait for a few seconds, and you&#x27;ll see a Wi-Fi pairing code, IP address, and port appear on the screen.</li>
+	<li>Enter the displayed values in the Bugjaeger app in their respective fields and click &quot;Pair.&quot; The pairing process will initiate, and assuming you followed the steps correctly, you should be greeted with the &quot;Successfully paired&quot; message on the screen. Don&#x27;t close the popup menu.</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/c07069909cb734bb15a3652c.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/6c44f21fc59d43021486a90d.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/9950a2cd5e004165b434b909.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>Connect to the Watch</strong></p>
+<ul>
+	<li>On your watch, return to the Wireless Debugging menu</li>
+	<li>Find the IP address and port and enter these values in their respective fields in the Bugjaeger app—the app auto-fills the IP address, so you&#x27;ll only need to enter the port. Click &quot;Connect&quot; and wait until the connection has been established.</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/b717fb81b04dc5a971c52284.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/b42367f46c9f50c0a937a66a.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><br>
+<strong>Installing WearTAK</strong></p>
+<ul>
+	<li>Save the WearTAK app in your phone&#x27;s storage, easiest is Downloads.</li>
+	<li>Open the Bugjaeger app and choose &quot;Packages&quot; the icon with the box and arrow pointing up.</li>
+	<li>Next, click the plus icon.</li>
+	<li>Select the &quot;Select APK File&quot;</li>
+	<li>Navigate to where you saved the WearTAK APK and install it.</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="195" src="../assets/0e499de4f3ff49d34510a69e.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="196" src="../assets/5c35727eb846bab9c7279bdb.png" alt="" loading="lazy"></span><br>
+ <strong>Installing Gboard on your Galaxy Watch Ultra</strong></p>
+<ul>
+	<li>Swipe up from bottom on your Galaxy Watch Ultra and select the Google Play Store</li>
+	<li>Search for &quot;Gboard&quot;</li>
+	<li>Install it</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/ec53f329af8dd5ce6ba6c4a2.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/e658c32f24c0dcc135042921.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/00193003a37d5dc9fa191f35.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/070cc53bdadc4f15b30050b8.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/54c8fc4264900233e40a437d.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>Setting GBoard as default on your Galaxy Watch Ultra</strong></p>
+<ul>
+	<li>On your Galaxy Watch Ultra smartwatch, swipe down from the top to show your quick panel</li>
+	<li>Select the Settings gear icon</li>
+	<li>Select General</li>
+	<li>Select Keyboard list and default</li>
+	<li>Select Default keyboard</li>
+	<li>Select Gboard as your default keyboard</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/b2b6fdb4c474a51a941b48f0.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/fca53b5572900a7a43014639.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/c5cb3dccf2ab621934bf02d6.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/0a0b79d20ffe58b0746587fd.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/db638a49bcbcd52d0031ab94.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>Confirm All Permissions on your Galaxy Watch Ultra</strong></p>
+<ul>
+	<li>On your Galaxy Watch Ultra smartwatch, swipe down from the top to show your quick panel</li>
+	<li>Select the Settings gear icon</li>
+	<li>Select Apps</li>
+	<li>Select App List</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/de9a8c3ef76af80d8b32c4a1.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/4391d4cfa0dd16929bc815ac.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/bdae289b95ed3bc3e9d5b2c0.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Select WearTAK</li>
+	<li>Select Permissions</li>
+	<li>Ensure Fitness and Wellness is set to All Permissions and Allowed All the Time</li>
+	<li>Ensure Location is set to Precise Location and Allowed All the Time</li>
+	<li>Ensure Nearby Devices is set to Allowed</li>
+	<li>Ensure Notifications are set to Allowed</li>
+	<li>Ensure Phone is set to Allowed</li>
+	<li>Ensure Physical Activity is set to Allowed</li>
+	<li>Ensure SMS is set to Allowed</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/f82162450d49c14657c87440.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/89bcfcb4d238249ed0f8761c.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="144" width="144" src="../assets/4e2e1db8311e9be38a56a2a3.png" alt="" loading="lazy"></span><br>
+<strong>Reboot your Galaxy Watch Ultra</strong></p>
+<ul>
+	<li>Swipe down from top</li>
+	<li>Select the power off icon (circle with line)</li>
+	<li>When watch turns off, power back on by holding the top-right button</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="../assets/de9a8c3ef76af80d8b32c4a1.png" alt="Recovered screenshot from Sideloading WearTAK on your existing Galaxy Watch Ultra on Android" loading="lazy"></span>
+<br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="SideloadingWearTAKonyourexistingGalaxyWatchUltraonAndroid-_503y062sefv6"></span> <br class="atl-forced-newline"></p></article>
+<footer>Confluence is the canonical source. This public mirror is under review.</footer></main></div>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>

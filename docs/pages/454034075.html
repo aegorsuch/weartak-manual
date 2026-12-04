@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knox MDM Setup for Wear OS Devices | WearTAK Manual</title><link rel="stylesheet" href="../style.css"></head>
+<body data-base="../"><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><a class="brand" href="../index.html">WearTAK <span>Manual</span></a><span class="topbar-note">Public documentation</span></header>
+<div class="notice"><strong>Review in progress.</strong> Imported workflows and screenshots may be outdated or describe features moved to plugins. DESIGNING and TEAMING are historical labels and need verification.</div>
+<div class="layout"><aside class="sidebar"><div class="sidebar-inner"><label for="search">Search the manual</label>
+<input id="search" type="search" placeholder="Search pages and content" autocomplete="off">
+<div id="search-results" class="search-results" aria-live="polite"></div><nav aria-label="Manual pages"><ul><li><a href="../index.html">WearTAK Manual</a><ul><li><a href="../pages/454033882.html">Capabilities and Walkthroughs (100+ Warfighter-Driven Workflows)</a><ul><li><a href="../pages/454034187.html">Acoustic Sensing Workflows</a></li><li><a href="../pages/454034184.html">Bloodhound Workflows</a></li><li><a href="../pages/454034192.html">Reporting and Battery Settings</a></li></ul></li><li><a href="../pages/454034063.html">Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</a></li><li><a href="../pages/454034110.html">Physiology Alerts, Data, and Warnings</a></li><li><a href="../pages/454034133.html">Recommended Complementary Tools (Physiological Dashboards, Long-Term TAK Trackers, Other)</a></li><li><a href="../pages/454034154.html">Troubleshooting</a><ul><li><a href="../pages/454034112.html">Reading Logs from WearTAK</a></li></ul></li><li><a href="../pages/454034157.html">Getting Started</a><ul><li><a href="../pages/454034074.html">Hardware (Samsung Galaxy Watch Ultra)</a></li><li><a href="../pages/453968853.html">Installing and Updating Plugins</a></li><li><a href="../pages/454034106.html">Manually Uninstalling and Reinstalling WearTAK</a></li><li><a href="../pages/454034134.html">Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</a></li><li><a href="../pages/454034152.html">Sideloading WearTAK on your Existing Galaxy Watch Ultra on Windows</a></li><li><a href="../pages/454034107.html">Verifying Server Connection</a></li></ul></li><li><a href="../pages/454034170.html">Administration and Deployment</a><ul><li><a href="../pages/454034075.html" aria-current="page">Knox MDM Setup for Wear OS Devices</a></li><li><a href="../pages/454034109.html">Over-the-Air Updates (Last Tuesday of Every Month at 1700Z)</a></li><li><a href="../pages/454034105.html">Uninstalling and Reinstalling WearTAK Through Knox Manage</a></li></ul></li><li><a href="../pages/454034175.html">About WearTAK</a><ul><li><a href="../pages/454033880.html">Background of Tactical Assault Kit (TAK)</a></li><li><a href="../pages/454033881.html">Background of WearTAK</a></li><li><a href="../pages/454034065.html">Fieldings (700+ Across Department of War, Fed, Partners, Public Safety)</a></li><li><a href="../pages/454034111.html">Prior Contracts ($9M+ in Funding)*</a></li></ul></li><li><a href="../pages/454034177.html">Technical Reference</a><ul><li><a href="../pages/453968856.html">Building a WearTAK Plugin</a></li><li><a href="../pages/454034064.html">Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</a></li><li><a href="../pages/454034153.html">TAK Ecosystem Capabilities</a></li></ul></li></ul></li></ul></nav></div></aside>
+<main id="content"><div class="page-meta"><a href="https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454034075/Knox+MDM+Setup+for+Wear+OS+Devices">Confluence source</a><span>Version 1</span></div>
+<h1>Knox MDM Setup for Wear OS Devices</h1><article class="manual-content"><p>Purpose<br>
+This document provides a clear, repeatable process for enrolling, configuring, and managing Samsung Wear OS smartwatches using Samsung Knox Manage. It covers device pairing, enrollment, mobile plan handling, group deployment strategy, and configuration of WearTAK applications.</p>
+<hr>
+<p>Prerequisites<br>
+Before beginning setup, ensure the following are complete:</p>
+<ul>
+	<li>A Samsung Knox account created via <strong>SamsungKnox.com</strong></li>
+	<li>Knox Manage licenses purchased (<strong>Knox Manage Wear OS – 1 Year</strong>)</li>
+	<li>Internet connectivity (Wi-Fi or cellular)</li>
+	<li>Mobile data service activated <em>prior to enrollment</em> (if applicable)</li>
+</ul>
+
+
+<p>If a distributor is required, refer to Samsung&#x27;s authorized resellers: <a href="https://www.samsungknox.com/en/resellers" class="external-link"><span>{+}</span></a><a href="https://www.samsungknox.com/en/resellers+" class="external-link">https://www.samsungknox.com/en/resellers+<sup></sup></a></p>
+<hr>
+<p>Knox MDM Profile &amp; Enrollment Token</p>
+<ol>
+	<li>Log in to the Knox Admin Portal.</li>
+	<li>Create or verify your Knox MDM profile.</li>
+	<li>Confirm license type: <strong>Knox Manage Wear OS – 1 Year</strong>.</li>
+	<li>Navigate to: <strong>Device Enrollment → Wear OS Token → Wear OS Enrollment</strong></li>
+	<li>Locate the <strong>QR Code (Enrollment Token)</strong>.</li>
+</ol>
+
+
+<p>This QR code will be scanned using the Galaxy Wearable for Enterprise app. <br>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="180" src="../assets/117164fa19ad4a8ebaf833af.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="349" src="../assets/528ce602e7d8d7d22c85c021.png" alt="" loading="lazy"></span></p>
+<hr>
+<p>Required Applications (Phone)<br>
+The setup phone must have <strong>both applications installed</strong>.<br>
+1. Galaxy Wearable for Enterprise</p>
+<ul>
+	<li>Open the app first.</li>
+	<li>Use the built-in QR scanner to scan the Knox Enrollment Token.</li>
+	<li>Verify the <strong>Tenant ID</strong> matches the intended Knox MDM environment.</li>
+</ul>
+
+
+<p><strong>Important: If the watch will use mobile data, ensure the data plan is activated before enrolling the device into Knox.</strong><br>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="238" width="178" src="../assets/ee4647ee586eed7f59338784.png" alt="" loading="lazy"></span></p>
+<hr>
+<p>2. Galaxy Wearable App (Wear OS)<br>
+This app is used for pairing and completing Wear OS setup prompts.</p>
+<ol>
+	<li>Open the Galaxy Wearable app.</li>
+	<li>Press <strong>Start</strong>.</li>
+	<li>Scan for available devices.</li>
+	<li>Match the ID shown in the app with the ID displayed on the watch.</li>
+</ol>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="200" src="../assets/a2d6a1a5a2650f580098ca86.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="200" src="../assets/a366fad0c56646037e7220a8.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<hr>
+<p>Pairing Confirmation</p>
+<ul>
+	<li>Six numbers will appear on both the phone and the watch.</li>
+	<li>Confirm the numbers match.</li>
+	<li>Press <strong>Confirm</strong> to proceed.</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="199" src="../assets/7e95d67f6c5fc5fa19828cd4.png" alt="" loading="lazy"></span></p>
+<hr>
+<p>Wear OS Setup Prompts (Critical)<br>
+Samsung Permissions<br>
+When prompted:</p>
+<ul>
+	<li>Select <strong>only the first two options</strong></li>
+	<li>Uncheck the bottom option (Automatic Updates)</li>
+	<li>Press <strong>Continue</strong></li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="200" src="../assets/670a6246f9e91e541ea9ad9d.png" alt="" loading="lazy"></span></p>
+<hr>
+<p><br class="atl-forced-newline">
+Terms of Service</p>
+<ol>
+	<li>Select <strong>Agree</strong> when prompted.</li>
+	<li>When shown <strong>Usage &amp; Diagnostic Reports</strong>:
+	<ul>
+		<li>Deselect the option</li>
+		<li>Scroll down and select <strong>I Agree</strong></li>
+	</ul>
+	</li>
+</ol>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="200" src="../assets/4c7eb0eb1c37fcbaae27f8ad.png" alt="" loading="lazy"></span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="267" width="200" src="../assets/070df7187a72979f7c560533.png" alt="" loading="lazy"></span></p>
+<hr>
+<p>Mobile Plan Setup<br>
+The device will scan for available mobile plans.</p>
+<ul>
+	<li>If a mobile plan is available, follow on-screen instructions to complete setup.</li>
+	<li>If no plan is attached:
+	<ul>
+		<li>Allow the scan to complete</li>
+		<li>Select <strong>Skip</strong></li>
+	</ul>
+	</li>
+</ul>
+
+
+<p>Skipping mobile plan setup does not prevent Knox enrollment.</p>
+<hr>
+<p>Security Notification<br>
+If the following message appears:<br>
+&quot;This watch isn&#x27;t private.&quot;<br>
+Select <strong>Continue</strong> to proceed.</p>
+<hr>
+<p>Restart Requirement</p>
+<ul>
+	<li>The device should automatically restart after enrollment.</li>
+	<li>If it does not restart automatically, manually restart the watch.</li>
+</ul>
+
+
+<p>This confirms provisioning is finalized.</p>
+<hr>
+<p>Knox Dashboard Verification<br>
+Device Lookup by IMEI</p>
+<ol>
+	<li>In the Knox Admin Portal, navigate to <strong>Devices</strong>.</li>
+	<li>Use the IMEI search bar to locate the watch.
+	<ul>
+		<li>IMEI is located on the back of the watch above the sensor.</li>
+	</ul>
+	</li>
+</ol>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="205" width="397" src="../assets/d0163d48dfcada36192fc074.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline">
+Device Alias (Optional)<br>
+To assign an alias for internal tracking:</p>
+<ol>
+	<li>Select the device.</li>
+	<li>Choose <strong>Modify</strong>.</li>
+	<li>Enter the alias name.</li>
+	<li>Save changes.</li>
+</ol>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="200" width="422" src="../assets/c0b6ef483ec9749e9e54e9e1.png" alt="" loading="lazy"></span></p>
+<hr>
+<p><br class="atl-forced-newline">
+Groups:<br>
+Once you have set an alias for your device, you can proceed to create groups. <br>
+Groups can be created for different bases or departments. If you have P.12 going to one crew or you have several P.12 that need to go to multiple crews, this is where groups come in. Groups are created to separate devices based on their location or to assign different settings to different crews. You will need to create a group, even a master group, to house your server connection to the devices. You can manage which groups get which settings or have them all in one, and everyone gets the same settings. 
+<br class="atl-forced-newline">
+Staged Deployment Strategy<br>
+The recommended staged deployment process aligns with best practices for field updates:</p>
+<ol>
+	<li><strong>1. Initial Enrollment</strong>: All watches initially enter a &quot;GalaxyWatches&quot; group, receiving the latest APK, a default Managed Configuration (MC), and a non-restrictive profile.</li>
+	<li><strong>2. Deployment Group</strong>: Devices are moved here to apply specific MC details (like TAK server info) and install the watchface. This stage allows for manual setting changes and functionality confirmation.</li>
+	<li><strong>3. Production Group</strong>: Finally, watches move to this group where a restrictive profile is imposed (preventing user access to settings) and the MC is set to blank, excluding the license key.</li>
+</ol>
+
+
+<p><br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<strong>Creating a Group</strong><br>
+To create a group, you will go to the sidebar
+<br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="326" width="147" src="../assets/d34c8d1c7b5d6f1c7d448743.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>To add a new group, select Add</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="113" width="576" src="../assets/12b9a1ee6d0f6efcc8e36af6.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>Once you select add you will want to create a group name. You can change this at any time.</li>
+	<li>You must switch under the device</li>
+	<li>You can select your devices now or wait till you add the relevant Applications and Profile.</li>
+	<li>Select Save and Assign</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="161" width="342" src="../assets/533204a9e6c36aafd5ae16c3.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Once you select Save and Assign, this prompt will appear</li>
+	<li>You can start with the application first, select Next <span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="300" width="526" src="../assets/d75bf9c10f2cd673d2f91d46.png" alt="" loading="lazy"></span></li>
+	<li>Add the relevant application you want (WearTak, G-Board ,Watchface)</li>
+	<li>Select assign</li>
+</ul>
+
+
+<p><strong>NOTE ON KEYBOARD:</strong> G-Board is required for use with WearTAK. If text input is abnormal, go to watch settings under &quot;general&quot; and change the default keyboard from Samsung to GBoard.
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="240" width="624" src="../assets/607a785fc5cc19cdcc91d749.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>The next prompt will show a modifying section</li>
+	<li>Select the &quot;After Installation&quot; Button ( Do this for all applications)</li>
+	<li>Save</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<br class="atl-forced-newline"></p>
+<hr>
+<p>Modifying the Manage Config</p>
+<ul>
+	<li>Once you select &quot;After Installation&quot; You want to set up the manage the configuration &quot;Set Configuration&quot;</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="288" width="277" src="../assets/3f80e5c2a6f684aa362b8bb9.png" alt="" loading="lazy"></span><br>
+WearTAK Feature Settings</p>
+<ul>
+	<li><strong>Ditto:</strong> False</li>
+	<li><strong>Companion plugin:</strong> False</li>
+	<li><strong>Bloodhound:</strong> True</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="292" width="400" src="../assets/e035570b61e5333e2ab6115f.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Enable Chat Service:</strong> True</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="446" width="609" src="../assets/202e6b41677476ff931060f8.png" alt="" loading="lazy"></span><br>
+Reporting Interval Settings (in seconds)</p>
+<ul>
+	<li><strong>Enable Dynamic Reporting Strategy:</strong> True</li>
+	<li><strong>Constant Reporting Interval:</strong> 60</li>
+	<li><strong>Alerting reporting interval:</strong> 10</li>
+	<li><strong>Walking:</strong> 60</li>
+	<li><strong>In Vehicle:</strong> 60</li>
+	<li><strong>Stationary:</strong> 3600</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="424" width="576" src="../assets/3678aea79f17fed4b3326dec.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<hr>
+<p>TAK Server Connection<br>
+Scroll to the <strong>TAK Server Connection</strong> section and select <strong>Configure</strong>. Depending on the environment, you will manually add server details or upload a P.12 certificate.
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Depending on you server you will either be able to add the server or you will need a P.12</li>
+	<li>If using a Tak Server Cert (P.12) You will want to have the Authenticate using Certificate to TRUE</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="245" width="334" src="../assets/f8ee97940c37146509c274cc.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Once Server is added save and watches should update AUTOMATICALLY</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>After you select all the Applications, you will need to assign a profile</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="248" width="624" src="../assets/f84ffb68c004e29cd8666edf.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>Go through the same process</li>
+	<li>Select the Profile you want and select assign</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<hr>
+<p><br class="atl-forced-newline">
+<strong>Adding devices to Groups</strong></p>
+<ul>
+	<li>To add devices to group, go to the group tab</li>
+	<li>Scroll to the group you want</li>
+	<li>In the group there will be an Add button</li>
+	<li>Select this button and locate your devices and add</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="302" width="624" src="../assets/94cc776b042f8ada50e76b5f.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Once device is located select the add button</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="354" width="624" src="../assets/2f968285798f73d20a0945f8.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>Whenever add devices to the group you will have a prompt pop up</li>
+	<li>You will always want to say YES when adding devices to a group</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="282" width="360" src="../assets/889e9b828142e4564cdeef90.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>If removing a device you always want to select NO</li>
+	<li>This is important because it keeps everything consistent</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<hr>
+<p><br class="atl-forced-newline">
+<strong>Removing a Device</strong></p>
+<ul>
+	<li>When removing devices from a group go into the group</li>
+	<li>Select all device you want individually or you can select all devices</li>
+	<li>Press the Remove devices from Group</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="211" width="624" src="../assets/1ac6f65af791a32cf73c723f.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>Remember the prompt will pop up about allowing setting changes, you want to select NO</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="282" width="358" src="../assets/8662d5ff04f68f7215492fca.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline">
+<strong>NOTE:</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>If you had the device in any previous groups and are assigning it to a new group you will need to remove it from the other groups</li>
+	<li>If you don&#x27;t, and the device was connected to a different server or assigned different applications you will see the watch not update.</li>
+</ul>
+
+
+<hr>
+<p><br class="atl-forced-newline">
+<strong>Pushing Updates</strong> </p>
+<ul>
+	<li>If a device is not updating or not receiving the application it was assigned</li>
+	<li>You will see a tab at the bottom of the group page that says Device Commands</li>
+</ul>
+
+
+<p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="98" width="566" src="../assets/52875a4907f6e478619cc034.png" alt="" loading="lazy"></span></p>
+<ul>
+	<li>Select the Wear OS tab once you open this tab</li>
+	<li>After this you will open up the device command section for all devices in the group</li>
+	<li>If the profile is not being added to the device select Push Profile this will prompt the profile to be added again</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" height="240" width="297" src="../assets/6035d46061e8dceb35cba054.png" alt="" loading="lazy"></span>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>If you want to update an application or re-push the application because it was not added initially you will select application</li>
+	<li>Select Install or Update App</li>
+	<li>This will open the Applications page and select the Application you want to add or Update</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<hr></article>
+<footer>Confluence is the canonical source. This public mirror is under review.</footer></main></div>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>

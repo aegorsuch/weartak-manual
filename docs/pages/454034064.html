@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications) | WearTAK Manual</title><link rel="stylesheet" href="../style.css"></head>
+<body data-base="../"><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><a class="brand" href="../index.html">WearTAK <span>Manual</span></a><span class="topbar-note">Public documentation</span></header>
+<div class="notice"><strong>Review in progress.</strong> Imported workflows and screenshots may be outdated or describe features moved to plugins. DESIGNING and TEAMING are historical labels and need verification.</div>
+<div class="layout"><aside class="sidebar"><div class="sidebar-inner"><label for="search">Search the manual</label>
+<input id="search" type="search" placeholder="Search pages and content" autocomplete="off">
+<div id="search-results" class="search-results" aria-live="polite"></div><nav aria-label="Manual pages"><ul><li><a href="../index.html">WearTAK Manual</a><ul><li><a href="../pages/454033882.html">Capabilities and Walkthroughs (100+ Warfighter-Driven Workflows)</a><ul><li><a href="../pages/454034187.html">Acoustic Sensing Workflows</a></li><li><a href="../pages/454034184.html">Bloodhound Workflows</a></li><li><a href="../pages/454034192.html">Reporting and Battery Settings</a></li></ul></li><li><a href="../pages/454034063.html">Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</a></li><li><a href="../pages/454034110.html">Physiology Alerts, Data, and Warnings</a></li><li><a href="../pages/454034133.html">Recommended Complementary Tools (Physiological Dashboards, Long-Term TAK Trackers, Other)</a></li><li><a href="../pages/454034154.html">Troubleshooting</a><ul><li><a href="../pages/454034112.html">Reading Logs from WearTAK</a></li></ul></li><li><a href="../pages/454034157.html">Getting Started</a><ul><li><a href="../pages/454034074.html">Hardware (Samsung Galaxy Watch Ultra)</a></li><li><a href="../pages/453968853.html">Installing and Updating Plugins</a></li><li><a href="../pages/454034106.html">Manually Uninstalling and Reinstalling WearTAK</a></li><li><a href="../pages/454034134.html">Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</a></li><li><a href="../pages/454034152.html">Sideloading WearTAK on your Existing Galaxy Watch Ultra on Windows</a></li><li><a href="../pages/454034107.html">Verifying Server Connection</a></li></ul></li><li><a href="../pages/454034170.html">Administration and Deployment</a><ul><li><a href="../pages/454034075.html">Knox MDM Setup for Wear OS Devices</a></li><li><a href="../pages/454034109.html">Over-the-Air Updates (Last Tuesday of Every Month at 1700Z)</a></li><li><a href="../pages/454034105.html">Uninstalling and Reinstalling WearTAK Through Knox Manage</a></li></ul></li><li><a href="../pages/454034175.html">About WearTAK</a><ul><li><a href="../pages/454033880.html">Background of Tactical Assault Kit (TAK)</a></li><li><a href="../pages/454033881.html">Background of WearTAK</a></li><li><a href="../pages/454034065.html">Fieldings (700+ Across Department of War, Fed, Partners, Public Safety)</a></li><li><a href="../pages/454034111.html">Prior Contracts ($9M+ in Funding)*</a></li></ul></li><li><a href="../pages/454034177.html">Technical Reference</a><ul><li><a href="../pages/453968856.html">Building a WearTAK Plugin</a></li><li><a href="../pages/454034064.html" aria-current="page">Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</a></li><li><a href="../pages/454034153.html">TAK Ecosystem Capabilities</a></li></ul></li></ul></li></ul></nav></div></aside>
+<main id="content"><div class="page-meta"><a href="https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454034064/Data+Transfer+Specifications+Cursor-on-Target+CoT+with+no+Plugins+or+Server+Modifications">Confluence source</a><span>Version 1</span></div>
+<h1>Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</h1><article class="manual-content"><at:declarations><at:string></at:string></at:declarations><p><br class="atl-forced-newline">
+<strong>Cursor-on-Target (CoT) Formatted Data</strong><br>
+Building up on the Tactical Assault Kit (TAK) standard, WearTAK passes Cursor-on-Target (CoT) data. As such, all WearTAK data will show up on all CoT ingesting dashboard, including but not limited to, ATAK, CloudTAK, D-TAK, ESRI, iTAK, Lattice, Tablet Command, TAKx, TAK Aware, WebTAK, and WinTAK.
+<br class="atl-forced-newline">
+<strong>Data Retention</strong><br>
+No data will ever be stored by the WearTAK system. Data is processed in real time and never stored beyond a few milliseconds. It is not retained on the device. WearTAK<sup>TM</sup> was designed to be fire and forget. There is no way to go back in time and see movement or physiology of any operator.
+<br class="atl-forced-newline">
+<strong>Data Transfer Layers</strong><br>
+WearTAK passes data over 4G LTE, Ditto BLE Mesh, HIVE BLE Mesh, WiFi-enabled MANET radios, and WiFi. T-Mobile is working to pass data over T-Sat and building a WearTAK ATAK companion plugin to interface with TE phones to pass data over the BATS-D radio. <em>*Persistent Systems MPU5 with PT5 Module, Silvus SL4200 with WiFi module/SL5200, TrellisWare 750/950 with TW-1760 module, Miniature Encrypted Wireless Link (MEWL).</em>
+<br class="atl-forced-newline">
+<strong>DoW Servers Only</strong><br>
+Data broadcast from the watch will never leave Department of War (DoW) servers, WearTAK will never require a non-DoW, non-TAK server.
+<br class="atl-forced-newline">
+<strong>In Transit Security</strong><br>
+All real-time data is transmitted from the WearTAK device to the TAK server using AES-256 end-to-end encryption (TLS/SSL) to ensure data integrity and security during the momentary transit window. This follows the established security standard within the TAK ecosystem. WearTAK supports Certificate-Based Authentication (.p12) and Truststore/API Key integration, managed securely via Samsung Knox, ensuring that only authenticated devices can participate in the tactical data exchange.
+<br class="atl-forced-newline">
+<strong>No Plugins, No Phones, No Server Modifications</strong><br>
+WearTAK utilizes a Server-Agnostic architecture. By adhering strictly to the MIL-STD Cursor-on-Target (CoT) protocol, the system requires zero server-side modifications or plugins, ensuring immediate compatibility with any existing Department of War TAK instance. While some plugins may enhance various functions, none will be needed to function. Furthermore, a phone will never be required to utilize WearTAK. Finally, server modifications or plugins will never be needed for WearTAK to function.
+<br class="atl-forced-newline">
+<strong>Cursor-on-Target (CoT) Examples</strong>
+<br class="atl-forced-newline">
+<strong>ODIN-WEARTAK Chat Send</strong><br>
+&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;yes&#x27;?&gt;<br>
+&lt;event version=&#x27;2.0&#x27; uid=&#x27;GeoChat.WEAROS_ec3eecdeb3329263.S-1-5-21-2509009047-1201820514-1223561644-1001.7edbd135-0a00-452f-9a65-06e0859242d0&#x27; type=&#x27;b-t-f&#x27; time=&#x27;2026-02-27T18:35:49.00Z&#x27; start=&#x27;2026-02-27T18:35:49.66Z&#x27; stale=&#x27;2026-02-27T18:35:49.66Z&#x27; how=&#x27;h-g-i-g-o&#x27; access=&#x27;Undefined&#x27;&gt;<br>
+  &lt;point lat=&#x27;41.8800034&#x27; lon=&#x27;-87.6417851&#x27; hae=&#x27;180.4360486&#x27; ce=&#x27;18.5&#x27; le=&#x27;1.4&#x27; /&gt;<br>
+  &lt;detail&gt;<br>
+    &lt;__chat parent=&#x27;RootContactGroup&#x27; groupOwner=&#x27;false&#x27; messageId=&#x27;7edbd135-0a00-452f-9a65-06e0859242d0&#x27; chatroom=&#x27;ODIN-WINTAK&#x27; id=&#x27;S-1-5-21-2509009047-1201820514-1223561644-1001&#x27; senderCallsign=&#x27;ODIN-WEARTAK&#x27;&gt;<br>
+      &lt;chatgrp uid0=&#x27;WEAROS_ec3eecdeb3329263&#x27; uid1=&#x27;S-1-5-21-2509009047-1201820514-1223561644-1001&#x27; id=&#x27;S-1-5-21-2509009047-1201820514-1223561644-1001&#x27; /&gt;<br>
+    &lt;/__chat&gt;<br>
+    &lt;link uid=&#x27;WEAROS_ec3eecdeb3329263&#x27; type=&#x27;a-f-G-U-C&#x27; relation=&#x27;p-p&#x27; /&gt;<br>
+    &lt;remarks source=&#x27;WEAROS_ec3eecdeb3329263&#x27; to=&#x27;S-1-5-21-2509009047-1201820514-1223561644-1001&#x27; time=&#x27;2026-02-27T18:35:49.660Z&#x27;&gt;Roger&lt;/remarks&gt;<br>
+  &lt;/detail&gt;<br>
+&lt;/event&gt;
+<br class="atl-forced-newline">
+<span><strong>ODIN-WEARTAK Manual Alert</strong></span><br>
+<span>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;yes&#x27;?&gt;</span><br>
+<span>&lt;event version=&#x27;2.0&#x27; uid=&#x27;3ec08f24-bbb4-41e8-86e1-c990e1052c44&#x27; type=&#x27;b-a-o&#x27; time=&#x27;2026-02-27T03:02:21.000Z&#x27; start=&#x27;2026-02-27T03:02:22.497Z&#x27; stale=&#x27;2026-02-27T03:17:22.497Z&#x27; how=&#x27;h-e&#x27; access=&#x27;Undefined&#x27;&gt;</span><br>
+  <span>&lt;point lat=&#x27;41.879986&#x27; lon=&#x27;-87.6409504&#x27; hae=&#x27;178.1&#x27; ce=&#x27;15.0&#x27; le=&#x27;1.7&#x27; /&gt;</span><br>
+  <span>&lt;detail&gt;</span><br>
+    <span>&lt;link uid=&#x27;WEAROS_ec3eecdeb3329263&#x27; type=&#x27;a-f-G-U-C&#x27; relation=&#x27;p-p&#x27;/&gt;</span><br>
+    <span>&lt;emergency type=&#x27;Manual Alert: Gunshot&#x27;&gt;ODIN-WEARTAK&lt;/emergency&gt;</span><br>
+    <span>&lt;usericon iconsetpath=&#x27;911 Alert&#x27;/&gt;</span><br>
+    <span>&lt;color argb=&#x27;-1&#x27;/&gt;</span><br>
+    <span>&lt;contact callsign=&#x27;ODIN-WEARTAK
+Manual Alert: Gunshot&#x27;/&gt;</span><br>
+  <span>&lt;/detail&gt;</span><br>
+<span>&lt;/event&gt;</span>
+<br class="atl-forced-newline">
+<span><strong>ODIN-WEARTAK Manual Alert Clear</strong></span><br>
+<span>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;yes&#x27;?&gt;</span><br>
+<span>&lt;event version=&#x27;2.0&#x27; uid=&#x27;3ec08f24-bbb4-41e8-86e1-c990e1052c44&#x27; type=&#x27;b-a-o-can&#x27; time=&#x27;2026-02-27T03:02:23.000Z&#x27; start=&#x27;2026-02-27T03:02:24.696Z&#x27; stale=&#x27;2026-02-27T03:17:24.696Z&#x27; how=&#x27;h-e&#x27; access=&#x27;Undefined&#x27;&gt;</span><br>
+  <span>&lt;point lat=&#x27;41.879986&#x27; lon=&#x27;-87.6409504&#x27; hae=&#x27;178.1&#x27; ce=&#x27;15.0&#x27; le=&#x27;1.7&#x27; /&gt;</span><br>
+  <span>&lt;detail&gt;</span><br>
+    <span>&lt;emergency cancel=&#x27;true&#x27;&gt;ODIN-WEARTAK&lt;/emergency&gt;</span><br>
+  <span>&lt;/detail&gt;</span><br>
+<span>&lt;/event&gt;</span>
+<br class="atl-forced-newline">
+<span><strong>ODIN-WEARTAK MIL-STD-2525D Clear</strong></span><br>
+<span>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;yes&#x27;?&gt;</span><br>
+<span>&lt;event version=&#x27;2.0&#x27; uid=&#x27;129c8ba2-4a50-444a-919f-ca3209eaf975&#x27; type=&#x27;a-u-G&#x27; time=&#x27;2026-02-27T03:16:13.000Z&#x27; start=&#x27;2026-02-27T03:16:10.443Z&#x27; stale=&#x27;2026-02-27T03:13:14.443Z&#x27; how=&#x27;h-g-i-g-o&#x27; access=&#x27;Undefined&#x27;&gt;</span><br>
+  <span>&lt;point lat=&#x27;41.879986&#x27; lon=&#x27;-87.6408946&#x27; hae=&#x27;180.3&#x27; ce=&#x27;15.5&#x27; le=&#x27;1.6&#x27; /&gt;</span><br>
+  <span>&lt;detail&gt;</span><br>
+    <span>&lt;status readiness=&#x27;true&#x27; battery=&#x27;91&#x27;/&gt;</span><br>
+    <span>&lt;precisionlocation altsrc=&#x27;SRTM1&#x27;/&gt;</span><br>
+    <span>&lt;link uid=&#x27;WEAROS_ec3eecdeb3329263&#x27; production_time=&#x27;2026-02-27T03:16:10.443Z&#x27; type=&#x27;a-f-G-U-C&#x27; parent_callsign=&#x27;ODIN-WEARTAK&#x27; relation=&#x27;p-p&#x27;/&gt;</span><br>
+    <span>&lt;color argb=&#x27;-1&#x27;/&gt;</span><br>
+    <span>&lt;usericon iconsetpath=&#x27;&#x27;/&gt;</span><br>
+    <span>&lt;remarks&gt;&lt;/remarks&gt;</span><br>
+    <span>&lt;contact callsign=&#x27;ODIN-WEARTAK_031614Z&#x27;/&gt;</span><br>
+  <span>&lt;/detail&gt;</span><br>
+<span>&lt;/event&gt;</span>
+<br class="atl-forced-newline">
+<span><strong>ODIN-WEARTAK MIL-STD-2525D Drop</strong></span><br>
+<span>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;yes&#x27;?&gt;</span><br>
+<span>&lt;event version=&#x27;2.0&#x27; uid=&#x27;d62ca8a4-9489-45ce-9e5a-4e9eb78fb732&#x27; type=&#x27;a-f-G&#x27; time=&#x27;2026-02-27T03:08:28.000Z&#x27; start=&#x27;2026-02-27T03:08:29.490Z&#x27; stale=&#x27;2027-02-27T03:08:29.490Z&#x27; how=&#x27;h-g-i-g-o&#x27; access=&#x27;Undefined&#x27;&gt;</span><br>
+  <span>&lt;point lat=&#x27;41.8799922&#x27; lon=&#x27;-87.6411654&#x27; hae=&#x27;178.1&#x27; ce=&#x27;22.8&#x27; le=&#x27;1.6&#x27; /&gt;</span><br>
+  <span>&lt;detail&gt;</span><br>
+    <span>&lt;status readiness=&#x27;true&#x27; battery=&#x27;93&#x27;/&gt;</span><br>
+    <span>&lt;precisionlocation altsrc=&#x27;SRTM1&#x27;/&gt;</span><br>
+    <span>&lt;link uid=&#x27;WEAROS_ec3eecdeb3329263&#x27; production_time=&#x27;2026-02-27T03:08:29.490Z&#x27; type=&#x27;a-f-G-U-C&#x27; parent_callsign=&#x27;ODIN-WEARTAK&#x27; relation=&#x27;p-p&#x27;/&gt;</span><br>
+    <span>&lt;color argb=&#x27;-1&#x27;/&gt;</span><br>
+    <span>&lt;usericon iconsetpath=&#x27;&#x27;/&gt;</span><br>
+    <span>&lt;remarks&gt;&lt;/remarks&gt;</span><br>
+    <span>&lt;contact callsign=&#x27;ODIN-WEARTAK_030829Z&#x27;/&gt;</span><br>
+  <span>&lt;/detail&gt;</span><br>
+<span>&lt;/event&gt;</span>
+<br class="atl-forced-newline">
+<strong>ODIN-WEARTAK SA</strong><br>
+&lt;event version=&quot;2.0&quot; uid=&quot;WEAROS_demo_uid&quot; type=&quot;a-f-G-U-C&quot; time=&quot;2026-03-05T12:00:00Z&quot; start=&quot;2026-03-05T12:00:00Z&quot; stale=&quot;2026-03-05T12:05:00Z&quot; how=&quot;m-g&quot; access=&quot;Undefined&quot;&gt;<br>
+  &lt;point lat=&quot;41.880025&quot; lon=&quot;-87.641793&quot; hae=&quot;180.1&quot; ce=&quot;13.0&quot; le=&quot;1.0&quot; /&gt;<br>
+  &lt;detail&gt;<br>
+    &lt;amist&gt;&lt;hr&gt;100&gt;&lt;/hr&gt;&lt;/assaultmedicphysio&gt;<a href="mailto:alex@ascentitech.com" class="external-link"><span class="confluence-anchor-link conf-macro output-inline" id="DataTransferSpecifications(CursoronTarget(CoT)withnoPluginsorServerModifications)-f5ybxse4lqya"></span><at:var></at:var>ascentitech.com</a> fix<br>
+Assigned to alex@ascentitech.com<br>
+    &lt;remarks&gt;&lt;/remarks&gt;<a href="mailto:alex@ascentitech.com" class="external-link"><span class="confluence-anchor-link conf-macro output-inline" id="DataTransferSpecifications(CursoronTarget(CoT)withnoPluginsorServerModifications)-hg041b7033yy"></span><at:var></at:var>ascentitech.com</a> fix<br>
+Assigned to alex@ascentitech.com<br>
+    &lt;contact endpoint=&quot;*:-1:stcp&quot; callsign=&quot;ODIN-WEARTAK&quot; /&gt;<br>
+    &lt;__group name=&quot;Dark Green&quot; role=&quot;K9&quot; /&gt;<br>
+    &lt;track speed=&quot;0.00000000&quot; course=&quot;0.00000000&quot; /&gt;<br>
+  &lt;/detail&gt;<br>
+&lt;/event&gt;
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="DataTransferSpecifications(CursoronTarget(CoT)withnoPluginsorServerModifications)-_tfgdjbup6rcx"></span> <br class="atl-forced-newline"></p></article>
+<footer>Confluence is the canonical source. This public mirror is under review.</footer></main></div>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>

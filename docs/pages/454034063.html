@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs)) | WearTAK Manual</title><link rel="stylesheet" href="../style.css"></head>
+<body data-base="../"><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><a class="brand" href="../index.html">WearTAK <span>Manual</span></a><span class="topbar-note">Public documentation</span></header>
+<div class="notice"><strong>Review in progress.</strong> Imported workflows and screenshots may be outdated or describe features moved to plugins. DESIGNING and TEAMING are historical labels and need verification.</div>
+<div class="layout"><aside class="sidebar"><div class="sidebar-inner"><label for="search">Search the manual</label>
+<input id="search" type="search" placeholder="Search pages and content" autocomplete="off">
+<div id="search-results" class="search-results" aria-live="polite"></div><nav aria-label="Manual pages"><ul><li><a href="../index.html">WearTAK Manual</a><ul><li><a href="../pages/454033882.html">Capabilities and Walkthroughs (100+ Warfighter-Driven Workflows)</a><ul><li><a href="../pages/454034187.html">Acoustic Sensing Workflows</a></li><li><a href="../pages/454034184.html">Bloodhound Workflows</a></li><li><a href="../pages/454034192.html">Reporting and Battery Settings</a></li></ul></li><li><a href="../pages/454034063.html" aria-current="page">Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</a></li><li><a href="../pages/454034110.html">Physiology Alerts, Data, and Warnings</a></li><li><a href="../pages/454034133.html">Recommended Complementary Tools (Physiological Dashboards, Long-Term TAK Trackers, Other)</a></li><li><a href="../pages/454034154.html">Troubleshooting</a><ul><li><a href="../pages/454034112.html">Reading Logs from WearTAK</a></li></ul></li><li><a href="../pages/454034157.html">Getting Started</a><ul><li><a href="../pages/454034074.html">Hardware (Samsung Galaxy Watch Ultra)</a></li><li><a href="../pages/453968853.html">Installing and Updating Plugins</a></li><li><a href="../pages/454034106.html">Manually Uninstalling and Reinstalling WearTAK</a></li><li><a href="../pages/454034134.html">Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</a></li><li><a href="../pages/454034152.html">Sideloading WearTAK on your Existing Galaxy Watch Ultra on Windows</a></li><li><a href="../pages/454034107.html">Verifying Server Connection</a></li></ul></li><li><a href="../pages/454034170.html">Administration and Deployment</a><ul><li><a href="../pages/454034075.html">Knox MDM Setup for Wear OS Devices</a></li><li><a href="../pages/454034109.html">Over-the-Air Updates (Last Tuesday of Every Month at 1700Z)</a></li><li><a href="../pages/454034105.html">Uninstalling and Reinstalling WearTAK Through Knox Manage</a></li></ul></li><li><a href="../pages/454034175.html">About WearTAK</a><ul><li><a href="../pages/454033880.html">Background of Tactical Assault Kit (TAK)</a></li><li><a href="../pages/454033881.html">Background of WearTAK</a></li><li><a href="../pages/454034065.html">Fieldings (700+ Across Department of War, Fed, Partners, Public Safety)</a></li><li><a href="../pages/454034111.html">Prior Contracts ($9M+ in Funding)*</a></li></ul></li><li><a href="../pages/454034177.html">Technical Reference</a><ul><li><a href="../pages/453968856.html">Building a WearTAK Plugin</a></li><li><a href="../pages/454034064.html">Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</a></li><li><a href="../pages/454034153.html">TAK Ecosystem Capabilities</a></li></ul></li></ul></li></ul></nav></div></aside>
+<main id="content"><div class="page-meta"><a href="https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454034063/Concept+of+Operations+ConOp+with+Standard+Operating+Procedures+SOPs">Confluence source</a><span>Version 1</span></div>
+<h1>Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</h1><article class="manual-content"><p><br class="atl-forced-newline">
+<strong>Introduction and Purpose</strong></p>
+<ul>
+	<li><strong>Description:</strong> WearTAK™ introduces a next-generation human-machine interface that connects directly to government TAK servers through a freestanding Samsung Galaxy Ultra smartwatch, providing real-time situational awareness and tactical functionality without reliance on a smart phone.  This lightweight, wrist-mounted device allows users to Bloodhound, drop MIL-STD-2525D Points, call Alerts, and receive Quick Chat messages directly on the watch. With Ditto BLE Mesh or HIVE BLE Mesh, WearTAK ensures a redundant communications layer that sustains operations even in network-degraded environments. All transmissions are cursor-on-target (COT), guaranteeing interoperability with any TAK server or compatible visualization platform. WearTAK™ extends the TAK ecosystem beyond the limitations of traditional end user devices (EUDs). Its core niche is physiological monitoring and minimal-interaction data population, filling a long standing operational gap where users must stay focused on the mission, not a screen. Leveraging the Samsung Health SDK, the system accesses the Galaxy Ultra&#x27;s full suite of sensors, enabling real-time physiological tracking. This integration allows the WearTAK team to passively monitor operator health and automatically generate alerts when anomalies occur. For example, if an operator&#x27;s heart rate exceeds 90-95% of max HR, in accordance with the <a href="https://jts.health.mil" class="external-link"><span><span>Department of War&#x27;s (DoW&#x27;s)</span></span> </a><a href="https://jts.health.mil" class="external-link"><span><span>Joint Trauma System</span></span></a> guidelines, WearTAK automatically issues scalable alerts, escalating as multiple physiological variables deviate from normal operational thresholds.</li>
+</ul>
+
+
+<p>The value proposition of WearTAK™ lies in its ability to enhance both individual safety and command-level situational awareness. Operators can automatically populate Position Location Information (PLI), Points of Interest (POI), and health or environmental Alerts entirely from the edge, while maintaining full operational focus. This creates a dynamic, self-sustaining data ecosystem in which command receives real-time insight into team locations, workload, and wellness, with minimal cognitive demand on the operator in the field. 
+ <br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Background:</strong> Existing chest-mounted smartphone End-User Devices (EUDs) hinder situational awareness by forcing operators to divert attention from their surroundings. These systems, while functional, are obtrusive, non-scalable and detract from mission focus. This shortfall does not meet the Department of War&#x27;s (DOW&#x27;s) operational requirement for seamless, resilient communications in austere or contested environments. Many operators are unfamiliar with how smartphone-based tasks differ from watch-based tasks. While agencies routinely issue Samsung phones running ATAK, most operators do not need a full phone interface. The primary advantage of a phone is its tactical map display. However, operators should not have their attention drawn to a chest-mounted screen during missions. They need their &quot;head on a swivel,&quot; focused outward with WearTAK<sup>TM</sup> providing essential data updates to TAK automatically and discreetly. WearTAK redefines the role of the end-user device from map-based control center to adaptive node, allowing operators to remain heads-up, hands-free, and mission-focused, while maintaining real-time presence in the TAK network.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Assumptions and Constraints:</strong> The deployment and use of the technology are influenced by the integration of Samsung Ultra smartwatches into standard-issue equipment and policy limitations regarding evaluation of the WearTAK application for CVE scan, SBOM, and cert scans like (NIST 800-53).</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Goals and Objectives:</strong> The system seeks to enhance situational awareness, lethality, and survivability for personnel by providing intuitive control of TAK-based actions and resilient information sharing passively between operator and command.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Operational Environment</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Current State:</strong> The current operational environment relies on chest-mounted ATAK End-User Devices (EUDs) that require visual interaction, compromising situational awareness and delaying critical decision-making in dynamic environments.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Proposed Environment:</strong> The proposed environment will feature WearTAK integrated into the existing military infrastructure, passively allowing hands-free, eyes-free tactical actions and real-time, secure data transmission in dismounted operations.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Threats and Risks:</strong> Potential threats and risks include data transmission reliability in contested environments, sensor accuracy under extreme conditions, cybersecurity compliance within DoD networks. In order to combat these, multiple methods of data connectivity have been integrated (Ditto BLE Mesh, HIVE BLE Mesh, LTE, MANET, Wifi), a MIL-STD-810H tested smartwatch with best-in-class sensors, and direct integration to DoD TAK servers with no external servers or plugins required. An additional risk is operator over-reliance or rejection of a new HMI. To mitigate this, many watches have been fielded (covered later) to develop Standard Operating Procedures (SOPs) and integration of the watch into existing training curricula.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>System Description (from User&#x27;s Perspective)</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Envisioned System:</strong> User uses WearTAK, running on freestanding Samsung smartwatch, and populates government-owned TAK servers with relevant Alerts, Points, and is able to Bloodhound and receive as well as send Quick Chats as needed.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Modes of Operation:</strong> WearTAK will be used in dismounted operations for continuous real-time physiological monitoring and tactical data transmission, function robustly in degraded environments through its redundant Ditto BLE Mesh or HIVE BLE Mesh and other integrated connectivity methods, and automatically trigger emergency Alerts based on critical physiological thresholds or manual user input.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Key Capabilities:</strong> The technology enables users to: initiate Alerts (manual or automatic), drop and clear MIL-STD-2525D Points, use Bloodhound tracking, and send or receive Quick Chats from a freestanding Samsung Galaxy Watch Ultra interface.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Operational Scenarios/Use Cases</strong>
+<br class="atl-forced-newline">
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Detailed Narratives:</strong> WearTAK has been deployed in many public safety situations and military operations. The first was a joint nighttime exercise at Wright-Patterson AFB to track the location of Army jumpers, DAF FES providing medical care. An Army jumper suffered a TBI and their location via WearTAK was used to get them to definitive care 40% faster. The second was at SOF Week where it was used to provide live location and point dropping to safeguard VIPS. The third was at the NATO Memorial Day at Wright-Patterson AFB, where it was used to provide the heart rate, location, and situational awareness via point drop of the 88th SFS and Dayton PD all pushing to the same TAK server.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Event Flows:</strong> Step-by-step descriptions of processes involving the technology are covered in the prior section of this document.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Roles, Responsibilities, and Organizational Structure</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Stakeholder Identification:</strong> The key parties involved with WearTAK include the fielding unit as the primary operators, joint elements as crucial customers and affected organizations, and various support personnel ensuring system integration, data management, and logistics. The AFTAK CoE will serve as aggregators of user feature requests and generated demand signals and the WearTAK team will provide updates and technical support.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Roles and Responsibilities:</strong> Fielding unit users are responsible for operating WearTAK for tactical actions and monitoring personal data; unit leadership oversee strategic deployment, mission integration, and alignment with the broader goals of the TAK Configuration Steering Board; AFTAK CoE serves as repository for user needs, and the WearTAK team provides system updates, technical support, and overall sustainment.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Interactions:</strong> Different organizations and individuals will interact with WearTAK primarily through real-time data sharing facilitated by its seamless integration across the TAK ecosystem, allowing commanders and support personnel to monitor operator status and receive tactical updates, while operators can communicate via voice commands and receive alerts, fostering enhanced situational awareness and coordinated responses among all connected parties. Operationally, Team Leads, Tactical Operation Center (TOC), and Base Defense Operation Center (BDOC) support personnel monitor operator status (PLI, physiological data) in their TAK variant, while operators interact minimally via voice commands and tactical input on the watch.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Operational Processes</strong></li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Deployment and Integration:</strong> WearTAK will be introduced into the existing military infrastructure through the issuance of the Samsung Galaxy Ultra smartwatches to personnel, followed by the automatic configuration of the WearTAK application and seamless integration into government-controlled TAK servers. This loading and configuring of WearTAK is accomplished via Knox MDM Managed Config, which is the only wearable Mobile Device Manager with a NIAP-Certified security component that can directly load .p12 certs for TAK servers.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Training Requirements:</strong> There is little training needed as the majority of functions (Bloodhounding, Geofencing, Alerting, Point dropping, and Geofencing) are already familiar to TAK end users. Training of the WearTAK specific can occur in less than five minutes as it has been built with TAK end users.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Logistics and Sustainment:</strong> Automatic updates will occur via Knox MDM Managed Configuration, this can also include TAK server updates (or other COPS like Lattice). The watches are MIL-STD-810H and have been deployed in civilian structural fires so it is unlikely that they would break. That being said, replacement during the term of the service contract would be covered for the first year. Upgrading watches come with each new generation of Ultra watches.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Security and Safety:</strong> Data never leaves DoD TAK servers, watches are all secured with Knox Security and MDM systems (the only NIAP-certified Security and MDM systems for wearables).</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Data Management:</strong> Data generated by the technology will be collected, processed, and disseminated via secure Cursor-on-Target (CoT) messaging within government-controlled TAK servers and across the TAK ecosystem. No data is ever stored by WearTAK and said data never leaves DoD servers.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>
+	<ul>
+		<li><strong>Disposal/Retirement:</strong> The disposal and retirement of WearTAK units will adhere to strict DoD guidelines for electronic waste, ensuring secure data sanitization and environmentally responsible recycling or decommissioning of hardware components from active TAK networks.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Performance Expectations and Metrics</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Qualitative and Quantitative Objectives:</strong> Successful operation of WearTAK is constituted by achieving 80% user task load analysis and 100% TAK ecosystem interoperability, all contributing to enhanced situational awareness, lethality, and survivability through reliable, intuitive tactical actions and resilient information sharing.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Measures of Effectiveness (MoEs):</strong> The success of WearTAK will be measured by evaluating the reduction in warfighter cognitive load through user task load analysis, verifying 100% seamless data propagation across the TAK ecosystem, and assessing the quantifiable improvements in mission speed, accuracy, and survivability during operational field tests.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Recommended Standard Operating Procedures (SOPs)</strong></p>
+<ul>
+	<li><strong>Charging:</strong> The battery life of WearTAK at default settings (reporting every 60 seconds over LTE) is 12 hours, thus you will have to build it in your unit&#x27;s SOPs to charge it. If your mission is longer, then bring battery banks or solar charging as similar for your ATAK EUDs.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Initial Onboarding:</strong> Set Callsign, Role, and Team in accordance and your Physiological User Metrics in accordance with your unit policies.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Physiology Alert Thresholds:</strong> The WearTAK team prepopulates WearTAK with recommended physiology metrics outlined in the Capabilities and Walkthroughs section, adjust these to your unit&#x27;s policies if needed.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<strong>Relationship to Other Systems and Capabilities</strong>
+<br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Interoperability:</strong> Real-time data is viewable on Android, browser, iOS, Windows (ATAK, CloudTAK, D-TAK, ESRI, Lattice, Tablet Command, TAKx, TAKAware, WebTAK, WinTAK). Devices with Quick Chat can also communicate back to the watches.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li><strong>Dependencies:</strong> The WearTAK system depends on Samsung Galaxy Ultra smartwatches as its primary hardware platform and government-controlled TAK servers for secure data processing and storage. As long as the watches are connected to the TAK server (through LTE, MANET, Wifi, and upcoming LEO satellites) or multicasting, the data propagates across the TAK ecosystem.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="ConceptofOperations((ConOp)withStandardOperatingProcedures(SOPs))-_3uox7soimv5l"></span> <br class="atl-forced-newline"></p></article>
+<footer>Confluence is the canonical source. This public mirror is under review.</footer></main></div>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>

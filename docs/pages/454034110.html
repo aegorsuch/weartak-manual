@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physiology Alerts, Data, and Warnings | WearTAK Manual</title><link rel="stylesheet" href="../style.css"></head>
+<body data-base="../"><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><a class="brand" href="../index.html">WearTAK <span>Manual</span></a><span class="topbar-note">Public documentation</span></header>
+<div class="notice"><strong>Review in progress.</strong> Imported workflows and screenshots may be outdated or describe features moved to plugins. DESIGNING and TEAMING are historical labels and need verification.</div>
+<div class="layout"><aside class="sidebar"><div class="sidebar-inner"><label for="search">Search the manual</label>
+<input id="search" type="search" placeholder="Search pages and content" autocomplete="off">
+<div id="search-results" class="search-results" aria-live="polite"></div><nav aria-label="Manual pages"><ul><li><a href="../index.html">WearTAK Manual</a><ul><li><a href="../pages/454033882.html">Capabilities and Walkthroughs (100+ Warfighter-Driven Workflows)</a><ul><li><a href="../pages/454034187.html">Acoustic Sensing Workflows</a></li><li><a href="../pages/454034184.html">Bloodhound Workflows</a></li><li><a href="../pages/454034192.html">Reporting and Battery Settings</a></li></ul></li><li><a href="../pages/454034063.html">Concept of Operations ((ConOp) with Standard Operating Procedures (SOPs))</a></li><li><a href="../pages/454034110.html" aria-current="page">Physiology Alerts, Data, and Warnings</a></li><li><a href="../pages/454034133.html">Recommended Complementary Tools (Physiological Dashboards, Long-Term TAK Trackers, Other)</a></li><li><a href="../pages/454034154.html">Troubleshooting</a><ul><li><a href="../pages/454034112.html">Reading Logs from WearTAK</a></li></ul></li><li><a href="../pages/454034157.html">Getting Started</a><ul><li><a href="../pages/454034074.html">Hardware (Samsung Galaxy Watch Ultra)</a></li><li><a href="../pages/453968853.html">Installing and Updating Plugins</a></li><li><a href="../pages/454034106.html">Manually Uninstalling and Reinstalling WearTAK</a></li><li><a href="../pages/454034134.html">Sideloading WearTAK on your existing Galaxy Watch Ultra on Android</a></li><li><a href="../pages/454034152.html">Sideloading WearTAK on your Existing Galaxy Watch Ultra on Windows</a></li><li><a href="../pages/454034107.html">Verifying Server Connection</a></li></ul></li><li><a href="../pages/454034170.html">Administration and Deployment</a><ul><li><a href="../pages/454034075.html">Knox MDM Setup for Wear OS Devices</a></li><li><a href="../pages/454034109.html">Over-the-Air Updates (Last Tuesday of Every Month at 1700Z)</a></li><li><a href="../pages/454034105.html">Uninstalling and Reinstalling WearTAK Through Knox Manage</a></li></ul></li><li><a href="../pages/454034175.html">About WearTAK</a><ul><li><a href="../pages/454033880.html">Background of Tactical Assault Kit (TAK)</a></li><li><a href="../pages/454033881.html">Background of WearTAK</a></li><li><a href="../pages/454034065.html">Fieldings (700+ Across Department of War, Fed, Partners, Public Safety)</a></li><li><a href="../pages/454034111.html">Prior Contracts ($9M+ in Funding)*</a></li></ul></li><li><a href="../pages/454034177.html">Technical Reference</a><ul><li><a href="../pages/453968856.html">Building a WearTAK Plugin</a></li><li><a href="../pages/454034064.html">Data Transfer Specifications (Cursor-on-Target (CoT) with no Plugins or Server Modifications)</a></li><li><a href="../pages/454034153.html">TAK Ecosystem Capabilities</a></li></ul></li></ul></li></ul></nav></div></aside>
+<main id="content"><div class="page-meta"><a href="https://wiki.tak.gov/spaces/~alex@weartak.com/pages/454034110/Physiology+Alerts+Data+and+Warnings">Confluence source</a><span>Version 1</span></div>
+<h1>Physiology Alerts, Data, and Warnings</h1><article class="manual-content"><p><br class="atl-forced-newline">
+<strong>Overview</strong>
+<br class="atl-forced-newline">
+WearTAK&#x27;s physiology subsystem is focused on supporting rapid, actionable awareness for field personnel and leadership. It achieves this through real-time notifications, dividing them clearly into two main categories: Alerts and Warnings. All alerts and warnings should prompt user acknowledgement. Alert thresholds (HR, exertion, skin temp) can be customized according to individual needs and operational context. WearTAK is designed for decision support; not a replacement for medical or command authority. 
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Alerts:
+	<ul>
+		<li>Critical, urgent notifications that propagate across the TAK system (to all credentialed users within the relevant TAK server and group).</li>
+		<li>Alerts signify serious physiological conditions- such as exceeding high or low heart rate limits (tachycardia, bradycardia), severe environmental exposure, or possible medical emergencies.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Warnings:
+	<ul>
+		<li>Important, but less urgent notifications, delivered only to the watch wearer.</li>
+		<li>Warnings are intended for individual self-care and awareness; exertion approaching a threshold, elevated heart rate during non-critical exertion, or physiological changes below alert levels.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+Alerts and Warnings may be generated in several ways, and default values can be tailored individually and will be adapted with field-testing and operational experience. 
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>Manual Alert: The SOS button on the WearTAK watchface allows users to send an immediate Alert across the TAK server. This is intended for urgent situations (e.g., injury, hazard, need for help) where real-time physiological monitoring may not indicate distress. Further, users can specify a Manual Alert for Gunshot, Injury, UAS, or Vehicle) which changes the text field of the Alert. COMING SOON</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Exertion-based Alert and Warning
+	<ul>
+		<li>Triggered by exceeding a user-defined (or system default) exertion threshold (workload as %HRmax e.g., &gt;80% HRmax) without crossing into dangerous territory</li>
+		<li>The system currently defaults to 160bpm, equivalent to 80% of HR Reserve for an average 28 year old military service member.</li>
+		<li>COMING SOON: Automated customized thresholds based on user-input age
+		<ul>
+			<li>During exertion/activity:
+			<ul>
+				<li>HR &gt; 90% HR Reservemax triggers an alert for high exertion fatigue risk to TAK</li>
+				<li>HR &gt; 80% HR Reserve max delivers a prior warning to the user only.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Cold Stress Alert and Warning COMING SOON
+	<ul>
+		<li>Multi-signal algorithms (skin temp, shiver, ambient exposure, personalized profile) with adaptive thresholds for cold exposure, acclimatization, and real-time activity.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Fatigue Risk Alert and Warning COMING SOON
+	<ul>
+		<li>Cumulative HR, activity data, and rest/recovery signals used to flag excessive workload and prompt recovery breaks</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Heat Stress Alert and Warning COMING SOON
+	<ul>
+		<li>Smart alerts using user-specific HR, skin temp, WBGT/environment, hydration, and recent exertion: thresholds will  update automatically for acclimatization, recent exertion, and operational context.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Resting Heart Rate-Based Alert and Warning COMING SOON
+	<ul>
+		<li>Warning: Triggered as heart rate approaches, but does not exceed, a user-defined or clinical threshold .</li>
+		<li>Alert: Triggered when thresholds are exceeded:
+		<ul>
+			<li>At Rest
+			<ul>
+				<li>HR &lt; 40 bpm (alarmingly low)</li>
+				<li>HR &gt; 120 bpm (alarmingly high), in line with Joint Trauma System (JTS) standards.</li>
+				<li>Note: &quot;At rest&quot; alerts are only triggered when low movement is detected (via accelerometer); exertion alerts require activity. All system-driven alerts align with DoW and JTS protocols for clinical safety and operational reliability.</li>
+				<li>COMING SOON - Learning algorithm will auto-calculate from user&#x27;s recent activity and individual physiology for improved alert accuracy, reducing false alarms and enhancing safety.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+Personal Health Information Privacy and Security
+<br class="atl-forced-newline"></p>
+<ul>
+	<li>In Transit Security: All real-time data is transmitted from the WearTAK device to the TAK server using end-to-end encryption (e.g., TLS/SSL) to ensure data integrity and security during the momentary transit window.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>No Data Retention: WearTAK does not store any physiological or movement data. All data is processed locally, in real-time, and discarded within milliseconds after evaluation.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>No Export/Recall: There is no ability to recall or retrieve historical user data. Each event is momentary.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline"></p>
+<ul>
+	<li>Server Security: For Department of War users, all data remains within DoW server environments and are never visible outside DoW. No data is shared, stored, or retained except for the immediate operational need.</li>
+</ul>
+
+
+<p><br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="PhysiologyAlerts,Data,andWarnings-_ppbqquny7koc"></span><br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="PhysiologyAlerts,Data,andWarnings-_vdvouknza6ah"></span><br class="atl-forced-newline">
+<span class="confluence-anchor-link conf-macro output-inline" id="PhysiologyAlerts,Data,andWarnings-_wo0m3w9lqs4u"></span> <br class="atl-forced-newline"></p></article>
+<footer>Confluence is the canonical source. This public mirror is under review.</footer></main></div>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>
