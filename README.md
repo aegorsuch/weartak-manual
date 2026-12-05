@@ -44,7 +44,7 @@ Publishing requires a separate manual run of the [Publish approved manual workfl
 
 The importer copies referenced Confluence attachments and rewrites links to mirrored pages. Where Confluence shows a missing `worddav` image, the importer can recover a same-named attachment from another manual page only when its bytes match the MD5 encoded in the filename; these recoveries are listed in the import report. Links to pages outside the mirrored hierarchy remain Confluence links and may require access. Missing attachments and unsupported embeds are reported rather than silently treated as successfully mirrored.
 
-Run focused tests with `python -m unittest discover -s tests`.
+Run importer tests with `python -m unittest discover -s tests` and search tests with `node tests\test_search.js`.
 
 ## License
 
