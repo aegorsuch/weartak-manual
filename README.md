@@ -38,9 +38,9 @@ The output directory must be new or empty and outside this repository. The impor
 
 ## Developer Notes
 
-Confluence is canonical. Future imports are **not** automatically published: stage privately, inspect all content and `import-report.json`, resolve or explicitly accept gaps, then copy only approved output into `docs` and commit it to `develop`. Review screenshots and linked attachments as well as text. Delete obsolete files from `docs` when promoting an approved complete snapshot. A failed import may leave an incomplete staging directory; discard it and use a new empty directory.
+Confluence is canonical. Future imports are **not** automatically published: stage privately, inspect all content and `import-report.json`, resolve or explicitly accept gaps, then copy only approved output into `docs` and commit it to `main`. Review screenshots and linked attachments as well as text. Delete obsolete files from `docs` when promoting an approved complete snapshot. A failed import may leave an incomplete staging directory; discard it and use a new empty directory.
 
-Publishing requires a separate manual run of the [Publish approved manual workflow](https://github.com/aegorsuch/weartak-manual/actions/workflows/pages.yml) on `develop`. Commits and staging do not trigger deployment.
+Publishing requires a separate manual run of the [Publish approved manual workflow](https://github.com/aegorsuch/weartak-manual/actions/workflows/pages.yml) on `main`. Commits and staging do not trigger deployment.
 
 The importer copies referenced Confluence attachments and rewrites links to mirrored pages. Where Confluence shows a missing `worddav` image, the importer can recover a same-named attachment from another manual page only when its bytes match the MD5 encoded in the filename; these recoveries are listed in the import report. Links to pages outside the mirrored hierarchy remain Confluence links and may require access. Missing attachments and unsupported embeds are reported rather than silently treated as successfully mirrored.
 
